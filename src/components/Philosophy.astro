@@ -1,0 +1,15 @@
+---
+const principles = [
+  { title: 'If you do it twice, automate it', description: 'People should do the work that needs judgement.' },
+  { title: 'Good data comes before AI', description: 'A model is only as useful as the data feeding it.' },
+  { title: 'Run it yourself', description: 'I test ideas on my own hardware, so I know how they break.' },
+];
+---
+<section id="philosophy" class="section">
+  <div class="container cols">
+    <h2 class="c-1-5">Philosophy</h2>
+    <div class="principles c-6-12">
+      {principles.map(({ title, description }) => <div><h3>{title}</h3><p class="lead">{description}</p></div>)}
+    </div>
+  </div>
+</section>
