@@ -5,12 +5,12 @@ A personal portfolio and Homelab project page with static HTML, SPA-style naviga
 ## Stack
 
 - **Astro 7** — static site generation, `astro:content` collections, and `ClientRouter` navigation.
-- **Tailwind CSS v4** — via `@tailwindcss/vite`, with theme tokens in [`src/styles/global.css`](src/styles/global.css).
-- **React** — only the interactive [`ContactForm`](src/components/ContactForm.tsx) island (`client:load`). Navigation and the typewriter use small vanilla TypeScript custom elements.
+- **Tailwind CSS v4** — via `@tailwindcss/vite`, with theme tokens in [`src/styles/tokens.css`](src/styles/tokens.css). The design system is summarised in [`design.md`](design.md).
+- **React** — only the interactive [`ContactForm`](src/components/ContactForm.tsx) island (`client:load`). Navigation and the service status table use small vanilla TypeScript custom elements.
 - **TypeScript** — strict mode. TypeScript 6 is pinned because the installed Astro checker requires its programmatic API.
 - **Cloudflare Pages Function** — [`functions/api/contact.ts`](functions/api/contact.ts) is the only request-time server code. It receives the form submission and sends email through [Resend](https://resend.com/docs/api-reference/emails/send-email).
-- **Lucide Icons** — `@lucide/astro` renders SVG icons in headers, cards, links, and buttons at build time. The form receives its send icon as an Astro-rendered slot. No icon font CDN is needed.
-- **Vanilla CSS** — global variables (`--primary`, `--bg-main`), flex/grid layouts, glass panels using `backdrop-filter`, and `fadeIn`/`slideUp` animations with reduced-motion support.
+- **Lucide Icons** — `@lucide/astro` renders the few SVG icons (menu, dropdown, form, edition table) at build time. The form receives its send icon as an Astro-rendered slot. No icon font CDN is needed.
+- **Vanilla CSS** — component styles in [`src/styles/global.css`](src/styles/global.css), base rules in [`src/styles/base.css`](src/styles/base.css), with reduced-motion support.
 
 ## Prerequisites
 
@@ -50,12 +50,12 @@ The schema in [`src/content.config.ts`](src/content.config.ts) validates project
 
 | File | Edit here |
 | --- | --- |
-| `src/components/Hero.astro`, `About.astro` | Introduction and competencies |
+| `src/components/Hero.astro`, `Philosophy.astro`, `About.astro` | Introduction, principles and competencies |
 | `src/components/Footer.astro` | Contact section and social links |
-| `src/data/stack.ts` | Technology names |
-| `src/components/Stack.astro` | Technology icons |
+| `src/data/stack.ts` | Technologies, grouped by job |
 | `src/content/projects/homelab.md` | Homelab description and metadata |
-| `src/styles/global.css` | Theme tokens, global styling, animations, form layout |
+| `src/styles/tokens.css` | Colours, fonts, sizes, spacing |
+| `src/styles/global.css` | Component styles and page layouts |
 | `src/layouts/Layout.astro` | Metadata and shared page shell |
 
 ## Contact form email delivery

@@ -1,29 +1,44 @@
 ---
+import { Check, Circle, Minus } from '@lucide/astro';
 import rows from '../data/yapco-editions.json';
-const labels: Record<string, string> = { '●': 'on by default', '○': 'optional module', '—': 'not included in this edition' };
+// The data file marks each cell with a glyph; the page draws it as an icon with a spoken label.
+const marks: Record<string, { label: string; icon: typeof Check; tone: string }> = {
+  '\u25CF': { label: 'on by default', icon: Check, tone: 'mark--on' },
+  '\u25CB': { label: 'optional module', icon: Circle, tone: 'mark--opt' },
+  '\u2014': { label: 'not included in this edition', icon: Minus, tone: 'mark--off' },
+};
+const editions = ['Basic', 'Balance', 'Recovery Edition'];
 const groups = rows.reduce<string[][][]>((groups, row) => {
   if (row.slice(1).every(cell => !cell)) groups.push([row]);
   else groups[groups.length - 1].push(row);
   return groups;
 }, []);
 ---
-<section class="mt-14" lang="en" aria-labelledby="yapco-editions">
-  <h2 id="yapco-editions" class="mb-4 text-3xl font-bold">What each edition includes</h2>
-  <p class="mb-5 text-sm text-slate-400">● on by default · ○ optional module · — not included in this edition</p>
-  <div class="relative overflow-x-auto rounded-xl border border-slate-700 focus-visible:outline-2 focus-visible:outline-primary" tabindex="0" role="region" aria-label="Planner edition comparison — scroll horizontally on small screens">
-    <table class="w-full min-w-[680px] border-collapse text-sm">
-      <caption class="sr-only">Features in the Basic, Balance, and Recovery Edition planners</caption>
-      <thead class="bg-slate-800">
-        <tr><th scope="col" class="p-4 text-left">Element</th>{['Basic', 'Balance', 'Recovery Edition'].map(title => <th scope="col" class="p-4 text-center">{title}</th>)}</tr>
-      </thead>
-      {groups.map(group => <tbody>
-        <tr class="border-t border-slate-700 bg-slate-800/70"><th colspan="4" scope="rowgroup" class="p-4 text-left font-semibold text-primary">{group[0][0]}</th></tr>
-        {group.slice(1).map(row => <tr class="border-t border-slate-700/60">
-          <th scope="row" class="p-4 text-left font-normal leading-relaxed text-slate-300">{row[0]}</th>
-          {row.slice(1).map(cell => <td class="p-4 text-center text-slate-200">{labels[cell] ? <><span aria-hidden="true">{cell}</span><span class="sr-only">{labels[cell]}</span></> : cell}</td>)}
-        </tr>)}
-      </tbody>)}
-    </table>
+<section class="section--s band" lang="en" aria-labelledby="yapco-editions">
+  <div class="container">
+    <div class="head">
+      <h2 id="yapco-editions">What each edition includes</h2>
+      <ul class="legend">{Object.values(marks).map(({ label, icon: Icon, tone }) => <li><Icon size={20} class={`mark ${tone}`} aria-hidden="true" />{label}</li>)}</ul>
+    </div>
+    <div tabindex="0" role="region" aria-label="Planner edition comparison">
+      <table class="editions">
+        <caption class="visually-hidden">Features in the Basic, Balance, and Recovery Edition planners</caption>
+        <thead>
+          <tr><th scope="col">Element</th>{editions.map(title => <th scope="col">{title}</th>)}</tr>
+        </thead>
+        {groups.map(group => <tbody>
+          <tr><th colspan="4" scope="rowgroup">{group[0][0]}</th></tr>
+          {group.slice(1).map(row => <tr>
+            <th scope="row">{row[0]}</th>
+            {row.slice(1).map((cell, index) => {
+              const mark = marks[cell];
+              const Icon = mark?.icon;
+              return <td data-edition={editions[index]}>{Icon ? <><Icon size={20} class={`mark ${mark.tone}`} aria-hidden="true" /><span class="visually-hidden">{mark.label}</span></> : cell}</td>;
+            })}
+          </tr>)}
+        </tbody>)}
+      </table>
+    </div>
+    <p class="caption">Source: <a href="https://planner.midysmart.com/docs/en/guides/editions/#what-each-edition-contains" class="link">Yapco documentation, “Day by Day” editions</a>.</p>
   </div>
-  <p class="mt-4 text-sm text-slate-400">Source: <a href="https://planner.midysmart.com/docs/en/guides/editions/#what-each-edition-contains" class="text-primary underline underline-offset-4">Yapco documentation — “Day by Day” editions</a>.</p>
 </section>
