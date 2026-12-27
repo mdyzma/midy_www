@@ -46,11 +46,26 @@ test('mobile navigation and reduced motion', async ({ page, isMobile }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
+test('menu follows the page order and each link opens the section it names', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const nav = page.getByRole('navigation');
+  const openMenu = async () => { if (isMobile) await page.getByRole('button', { name: 'Menu', exact: true }).click(); };
+  await openMenu();
+  await expect(nav.locator('> a, > .project-nav > a')).toHaveText(['Philosophy', 'My Projects', 'Stack', 'Connect']);
+  await nav.getByRole('link', { name: 'Philosophy', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Philosophy', exact: true })).toBeInViewport();
+  await openMenu();
+  await nav.getByRole('link', { name: 'Stack', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'My stack', exact: true })).toBeInViewport();
+});
+
 test('static content works without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/');
-  await expect(page.getByRole('heading', { name: 'Core Competencies' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Philosophy' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What I do' })).toBeVisible();
   await page.goto('http://127.0.0.1:4321/homelab/');
   await expect(page.getByRole('heading', { name: 'Homelab', exact: true })).toBeVisible();
   await context.close();

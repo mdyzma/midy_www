@@ -1,66 +1,35 @@
 ---
 import ContactForm from "./ContactForm";
-import { Send, Mail, Server } from "@lucide/astro";
+import { Send } from "@lucide/astro";
 import BrandIcon from "./BrandIcon.astro";
 ---
-<!-- Footer / CTA -->
-        <section id="contact" class="py-24 text-center">
-            <div class="container mx-auto px-6">
-                <h2 class="text-3xl font-bold mb-6 text-slate-100">
-                    Ready to Automate?
-                </h2>
-                <p class="text-slate-400 mb-8 max-w-xl mx-auto">
-                    Whether you need a custom RAG pipeline or a complete data
-                    infrastructure overhaul, let's build systems that scale.
-                </p>
-                <div class="contact-layout">
-                    <div class="min-w-0">
-                        <ContactForm client:load><Send slot="sendIcon" size={18} aria-hidden="true" /></ContactForm>
-                    </div>
-                    <aside class="contact-qr glass-panel" aria-labelledby="save-contact-heading">
-                        <h3 id="save-contact-heading" class="text-xl font-bold text-slate-100">Save my contact</h3>
-                        <img src="/contact-info-qr.png" alt="QR code for Michal Dyzma’s contact details" width="1024" height="1024" loading="lazy" decoding="async" />
-                        <p class="text-sm leading-relaxed text-slate-300">Scan with your phone’s camera to add me to your contacts.</p>
-                    </aside>
-                </div>
-                <noscript><p class="mb-6 text-slate-300">To get in touch, use the email link below.</p></noscript>
-                <div class="flex justify-center gap-6 mb-12 mt-8">
-                    <a
-                        href="mailto:mdyzma@gmail.com"
-                        class="font-mono text-sky-400 hover:text-sky-300 border-b border-sky-400 border-dashed pb-1 font-semibold"
-                        ><Mail size={18} class="inline mr-2" aria-hidden="true" />mdyzma@gmail.com</a
-                    >
-                </div>
-
-                <div
-                    class="border-t border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500"
-                >
-                    <div class="font-mono mb-4 md:mb-0">
-                        &copy; {new Date().getFullYear()} Michal Dyzma.
-                    </div>
-                    <div class="flex space-x-6">
-                        <a
-                            href="https://github.com/mdyzma"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="hover:text-white transition-colors"
-                            ><BrandIcon service="github" class="inline mr-1" />GitHub</a
-                        >
-                        <a
-                            href="https://pl.linkedin.com/in/michal-dyzma-4341928a"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="hover:text-white transition-colors"
-                            ><BrandIcon service="linkedin" class="inline mr-1" />LinkedIn</a
-                        >
-                        <a
-                            href="/homelab/"
-                            class="hover:text-white transition-colors"
-                            ><Server size={16} class="inline mr-1" aria-hidden="true" />Homelab</a
-                        >
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        
+<section id="contact" class="section--s contact">
+  <div class="container contact__grid">
+    <div class="contact__intro">
+      <h2>Ready to Automate?</h2>
+      <p class="lead">Whether you need a custom RAG pipeline or a complete data infrastructure overhaul, let’s build systems that scale.</p>
+      <a href="mailto:mdyzma@gmail.com" class="link contact__mail">mdyzma@gmail.com</a>
+      <noscript><p class="quiet">To get in touch, use the email link above.</p></noscript>
+      <aside class="contact-qr" aria-labelledby="save-contact-heading">
+        <img src="/contact-info-qr.png" alt="QR code for Michal Dyzma’s contact details" width="1024" height="1024" loading="lazy" decoding="async" />
+        <div>
+          <h3 id="save-contact-heading">Save my contact</h3>
+          <p class="small quiet">Scan with your phone’s camera to add me to your contacts.</p>
+        </div>
+      </aside>
+    </div>
+    <ContactForm client:load><Send slot="sendIcon" size={16} aria-hidden="true" /></ContactForm>
+  </div>
+</section>
+<footer class="colophon">
+  <div class="container">
+    <div class="colophon__block">
+      <p>&copy; {new Date().getFullYear()} Michal Dyzma</p>
+      <ul>
+        <li><a class="link" href="https://github.com/mdyzma" target="_blank" rel="noopener noreferrer"><BrandIcon service="github" />GitHub</a></li>
+        <li><a class="link" href="https://pl.linkedin.com/in/michal-dyzma-4341928a" target="_blank" rel="noopener noreferrer"><BrandIcon service="linkedin" />LinkedIn</a></li>
+        <li><a class="link" href="/homelab/">Homelab</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

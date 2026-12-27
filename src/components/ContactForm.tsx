@@ -37,14 +37,14 @@ export default function ContactForm({ sendIcon }: { sendIcon?: ReactNode }) {
     }
   }
 
-  return <form onSubmit={submit} className="contact-form glass-panel" aria-label="Contact Michal" aria-busy={status === 'sending'}>
+  return <form onSubmit={submit} className="contact-form" aria-label="Contact Michal" aria-busy={status === 'sending'}>
     <div className="contact-fields">
       <label htmlFor="contact-name">Name<input id="contact-name" name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>
       <label htmlFor="contact-email">Email<input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} /></label>
     </div>
     <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" rows={5} required minLength={10} maxLength={5000} placeholder="Tell me what you would like to build." /></label>
     <div className="contact-honeypot" aria-hidden="true"><label htmlFor="contact-website">Leave this field empty<input id="contact-website" name="website" tabIndex={-1} autoComplete="off" /></label></div>
-    <button type="submit" className="contact-submit" disabled={status === 'sending'}>{sendIcon}{status === 'sending' ? 'Sending…' : 'Send message'}</button>
-    <p className={`contact-status ${status === 'error' ? 'text-red-300' : 'text-slate-300'}`} role="status" aria-live="polite">{message}</p>
+    <button type="submit" className="btn btn--primary" disabled={status === 'sending'}>{sendIcon}{status === 'sending' ? 'Sending…' : 'Send message'}</button>
+    <p className={`contact-status ${status === 'error' ? 'is-error' : ''}`} role="status" aria-live="polite">{message}</p>
   </form>;
 }

@@ -1,9 +1,9 @@
 ---
 import { getEntry, render, type CollectionEntry } from 'astro:content';
-import { CalendarDays, Headphones, ArrowLeft, ArrowUpRight } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import { projects } from '../data/projects';
 import { Image } from 'astro:assets';
+import yapcoDashboard from '../assets/yapco-dashboard.png';
 import yapcoBrand from '../assets/yapco-brand.jpeg';
 import audiobookImage from '../assets/audiobook-factory.jpeg';
 import YapcoShowcase from '../components/YapcoShowcase.astro';
@@ -17,21 +17,32 @@ export async function getStaticPaths() {
 interface Props { entry: CollectionEntry<'projects'> }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const Icon = entry.id === 'yapco' ? CalendarDays : Headphones;
 ---
 <Layout title={`${entry.data.title} | Michal Dyzma`} description={entry.data.description}>
-  <section class="container mx-auto px-6 pt-32 pb-20">
-    <a href="/#projects" class="mb-10 inline-flex items-center gap-2 text-primary"><ArrowLeft size={18} aria-hidden="true" />All projects</a>
-    <div class="max-w-3xl">
-      <Icon size={44} class="mb-6 text-primary" aria-hidden="true" />
-      <h1 class="mb-6 text-4xl font-bold md:text-5xl">{entry.data.title}</h1>
-      <p class="mb-8 text-xl leading-relaxed text-slate-300">{entry.data.description}</p>
-      {entry.id === 'yapco' && <Image src={yapcoBrand} alt="Yapco — Yet Another Planner Creator" widths={[400, 800, 1600]} sizes="(min-width: 816px) 768px, calc(100vw - 48px)" width={800} class="mb-8 h-auto w-full rounded-2xl" />}
-      {entry.id === 'audiobook-factory' && <Image src={audiobookImage} alt="Illustration of the Audiobook Factory workflow: a book and microphone, audio processing, quality checks, and an audiobook download" widths={[400, 800, 1600]} sizes="(min-width: 816px) 768px, calc(100vw - 48px)" width={800} class="mb-8 h-auto w-full rounded-2xl" />}
-      <ul class="mb-8 flex flex-wrap gap-3" aria-label="Project technologies">{entry.data.tags.map(tag => <li class="rounded border border-slate-700 bg-slate-800 px-3 py-2 font-mono text-sm text-primary">{tag}</li>)}</ul>
-      <div class="glass-panel space-y-5 p-6 leading-relaxed text-slate-300 md:p-8"><Content /></div>
-      {entry.id === 'yapco' && <YapcoShowcase />}
-      <a href={entry.data.repository} target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-2 rounded bg-primary px-6 py-3 font-bold text-slate-900">View project on GitHub <ArrowUpRight size={18} aria-hidden="true" /></a>
+  <section class="container ledge">
+    <div class="ledge__base">
+      <h1>{entry.data.title}</h1>
+      <div class="ledge__side">
+        <p class="lead">{entry.data.description}</p>
+        <div class="actions">
+          <a href={entry.data.repository} target="_blank" rel="noopener noreferrer" class="btn btn--primary">View project on GitHub</a>
+          <a href="/#projects" class="btn">All projects</a>
+        </div>
+      </div>
+    </div>
+    <figure class="ledge__field">
+      {entry.id === 'yapco' && <a href={yapcoDashboard.src} target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Create your planner" class="shot">
+        <Image src={yapcoDashboard} alt="Create your planner" widths={[600, 1000, 1440]} sizes="(min-width: 1440px) 1312px, 100vw" loading="eager" fetchpriority="high" />
+      </a>}
+      {entry.id === 'yapco' && <figcaption class="caption"><strong>Create your planner.</strong> Choose a template, edition, format, and dates.</figcaption>}
+      {entry.id === 'audiobook-factory' && <div class="shot shot--mono"><Image src={audiobookImage} alt="Illustration of the Audiobook Factory workflow: a book and microphone, audio processing, quality checks, and an audiobook download" widths={[600, 1200, 2000]} sizes="(min-width: 1440px) 1312px, 100vw" width={2000} loading="eager" fetchpriority="high" /></div>}
+    </figure>
+  </section>
+  <section class="section--s band">
+    <div class="container cols">
+      <div class="prose c-1-7"><Content /></div>
+      <ul class="tags c-9-12" aria-label="Project technologies">{entry.data.tags.map(tag => <li>{tag}</li>)}</ul>
     </div>
   </section>
+  {entry.id === 'yapco' && <YapcoShowcase brand={yapcoBrand} />}
 </Layout>
